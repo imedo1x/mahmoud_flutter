@@ -10,39 +10,43 @@ class HomePage extends StatelessWidget {
         title: Text('Widget Demo Home'),
         backgroundColor: Colors.blue,
       ),
-      body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(
-            'Flutter Widget Demo App',
-            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: GridView.count(
+          crossAxisCount: 2, // 2 columns
+          crossAxisSpacing: 16.0, // horizontal spacing
+          mainAxisSpacing: 16.0, // vertical spacing
+          children: [
+            _buildDemoCard(context, 'Row Widget Demo', '/row'),
+            _buildDemoCard(context, 'Column Widget Demo', '/column'),
+            _buildDemoCard(context, 'Stack Widget Demo', '/stack'),
+            _buildDemoCard(context, 'InkWell Widget Demo', '/inkwell'),
+            _buildDemoCard(context, 'Button Widget Demo', '/button'),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildDemoCard(BuildContext context, String title, String route) {
+    return Card(
+      elevation: 4,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: InkWell(
+        onTap: () => Navigator.pushNamed(context, route),
+        borderRadius: BorderRadius.circular(12),
+        child: Center(
+          child: Text(
+            title,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            ),
           ),
-          SizedBox(height: 30),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, '/row'),
-            child: Text('Row Widget Demo'),
-          ),
-          SizedBox(height: 10),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, '/column'),
-            child: Text('Column Widget Demo'),
-          ),
-          SizedBox(height: 10),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, '/stack'),
-            child: Text('Stack Widget Demo'),
-          ),
-          SizedBox(height: 10),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, '/inkwell'),
-            child: Text('InkWell Widget Demo'),
-          ),
-          SizedBox(height: 10),
-          ElevatedButton(
-            onPressed: () => Navigator.pushNamed(context, '/button'),
-            child: Text('Button Widget Demo'),
-          ),
-        ],
+        ),
       ),
     );
   }

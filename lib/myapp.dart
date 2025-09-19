@@ -12,7 +12,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Ebrahim\s Assignment',
+      debugShowCheckedModeBanner: false,
+      title: 'Mahmood\'s Assignment',
       theme: ThemeData(primarySwatch: Colors.blue),
       home: HomePage(),
       routes: {
