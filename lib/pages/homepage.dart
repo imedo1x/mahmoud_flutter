@@ -22,6 +22,7 @@ class HomePage extends StatelessWidget {
             _buildDemoCard(context, 'Stack Widget Demo', '/stack'),
             _buildDemoCard(context, 'InkWell Widget Demo', '/inkwell'),
             _buildDemoCard(context, 'Button Widget Demo', '/button'),
+            _buildDemoCard(context, 'Expanded Widget Demo', '/expanded'),
           ],
         ),
       ),

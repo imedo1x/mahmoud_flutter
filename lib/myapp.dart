@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'pages/expandedpage.dart';
 import 'widgets/custom_button.dart';
 import 'pages/inkwellpage.dart';
 import 'pages/stackpage.dart';
@@ -22,6 +23,7 @@ class MyApp extends StatelessWidget {
         '/stack': (context) => StackPage(),
         '/inkwell': (context) => InkWellPage(),
         '/button': (context) => ButtonPage(),
+        '/expanded': (context) => ExpandedPage()
       },
     );
   }
